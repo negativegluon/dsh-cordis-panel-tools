@@ -54,38 +54,6 @@ dsh plugin --profile web add github:<你的用户名>/cordis-panel-tools
 
 所有改动（样式、监听、内联样式）在卸载时都会清理。
 
-## 开发
-
-```sh
-npm run check   # 语法检查两个半面
-```
-
-目录结构：
-
-```
-cordis-panel-tools/
-├── package.json       # dsh.bundle + dsh.client 声明
-├── cordis.patch.yml   # loader patch：安装插件行
-├── lib/
-│   ├── index.js       # host 半面（空 apply）
-│   └── client.js      # 浏览器半面（全部功能）
-└── README.md / README.zh.md
-```
-
-## 发布到 awesome-dsh-plugin 精选列表
-
-包已满足 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 的收录要求（声明了 `dsh.bundle`，可 `dsh plugin add` 安装）。入选步骤：
-
-1. 把本仓库推到 GitHub，并打上 `dsh-plugin` topic。
-2. （推荐）用你自己的 scope 发布 npm——若改了包名，请同步 `cordis.patch.yml` 里的 `name`。预构建的 npm 安装可免 `allowBuilds` 授权。
-3. 提 PR，在他们的 `README.md`（英文）与 `README.zh.md`（中文）的 **UI Enhancements / UI 增强** 分类下各加一行：
-
-   ```markdown
-   - [你的用户名/cordis-panel-tools](https://github.com/你的用户名/cordis-panel-tools) – 让悬浮的 Cordis 调试面板可拖动、可复位、并按插件数量自适应尺寸。
-   ```
-
-合并后站点会自动重建。
-
 ## License
 
 MIT — 见 [LICENSE](LICENSE)。

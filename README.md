@@ -54,38 +54,6 @@ This is a standard dual-face `dsh` plugin:
 
 Everything it changes (styles, listeners, inline styles) is cleaned up on unload.
 
-## Development
-
-```sh
-npm run check   # syntax-check both halves
-```
-
-Structure:
-
-```
-cordis-panel-tools/
-├── package.json       # dsh.bundle + dsh.client declarations
-├── cordis.patch.yml   # loader patch: installs the plugin row
-├── lib/
-│   ├── index.js       # host half (empty apply)
-│   └── client.js      # browser half (the whole feature)
-└── README.md / README.zh.md
-```
-
-## Publishing to the awesome-dsh-plugin list
-
-The package already satisfies the [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) acceptance requirements (`dsh.bundle` declared, installable via `dsh plugin add`). To get listed:
-
-1. Push this repository to GitHub and add the `dsh-plugin` topic.
-2. (Recommended) Publish to npm under your own scope — if you change the package name, keep `cordis.patch.yml`'s `name` in sync. Prebuilt npm installs skip the `allowBuilds` approval.
-3. Open a PR adding one line to each of their `README.md` (English) and `README.zh.md` (中文) under **UI Enhancements / UI 增强**:
-
-   ```markdown
-   - [your-username/cordis-panel-tools](https://github.com/your-username/cordis-panel-tools) – Makes the floating Cordis debug panel draggable, resettable, and auto-sized by plugin count.
-   ```
-
-The site rebuilds automatically after the PR merges.
-
 ## License
 
 MIT — see [LICENSE](LICENSE).
