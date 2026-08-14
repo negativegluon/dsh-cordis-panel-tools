@@ -1,0 +1,6 @@
+# @dsh-local/cordis-panel-tools bundle patch — installable via `dsh plugin add`.
+# Declared by package.json `dsh.bundle.patch`. If you publish under a
+# different npm scope/name, keep this `name` in sync with package.json.
+- insert:
+    - id: cordis-panel-tools
+      name: '@dsh-local/cordis-panel-tools'

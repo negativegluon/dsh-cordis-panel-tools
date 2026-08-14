@@ -1,0 +1,38 @@
+{
+  "name": "@dsh-local/cordis-panel-tools",
+  "version": "1.0.0",
+  "description": "Makes the floating Cordis debug panel in the dsh Web UI draggable, resettable, and auto-sized by plugin count. Dual-face dsh client plugin (web).",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "check": "node --check lib/client.js && node --check lib/index.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "cordis",
+    "client-plugin",
+    "web",
+    "dsh-plugin"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
+  }
+}
