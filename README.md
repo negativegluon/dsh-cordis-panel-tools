@@ -4,23 +4,23 @@
 ![DSH-Web](https://img.shields.io/badge/DSH-Web-5B4CF0?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-%5E20%20%7C%20%3E%3D22-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 
-A small [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) **Web UI** plugin that makes the floating **Cordis debug panel** — the plugin inventory / run-control panel in the bottom-left corner — behave like a real window:
+A lightweight [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) **Web UI** plugin that turns the floating **Cordis debug panel**—the plugin inventory and run-control panel in the bottom-left corner—into a movable window:
 
-- **Drag it anywhere** — grab the title bar and move it out of your way.
-- **One-click reset** — restore the default spot with the ↺ button or a double-click.
-- **Compact & auto-sized** — 300px wide, and the height grows with the number of plugins, capped at `min(55vh, 460px)`.
+- **Drag it anywhere** — grab the title bar and move it out of the way.
+- **Reset in one click** — click the `↺` button or double-click the title bar to restore the default position.
+- **Compact and adaptive** — the panel is 300px wide and grows with the number of plugins, up to `min(55vh, 460px)`.
 
 > English | [中文](README.zh.md)
 
 ## Features
 
-- **Draggable title bar.** Hovering the panel header shows a move cursor; drag to reposition. The position is remembered while the page lives and reapplied after the panel is closed and reopened.
-- **Double-click to reset.** Double-click the title bar to snap the panel back to its default bottom-left position.
-- **Sidebar-foot controls.** Two small buttons appear next to the Cordis badge above Settings:
-  - `⠿` — drag the panel directly, or click to toggle the panel open/closed.
+- **Draggable title bar.** Hover over the header to see the move cursor, then drag to reposition the panel. Its position is remembered for the lifetime of the page and restored when the panel is closed and reopened.
+- **Double-click to reset.** Double-click the title bar to return the panel to its default bottom-left position.
+- **Sidebar footer controls.** Two small buttons appear next to the Cordis badge above Settings:
+  - `⠿` — drag the panel directly, or click to toggle it open and closed.
   - `↺` — reset the panel to its default position.
-- **Dynamic sizing.** The panel is narrowed to 300px and its rows get tighter padding; the max height is computed from the live plugin-row count (roughly 96px per row), so a single-plugin panel is a small box while a long inventory stays capped.
-- **Reversible & safe.** All inline styles and event listeners are restored when the plugin stops or updates. The plugin never uses hard-coded product DOM selectors — it locates the panel structurally from its own mounted slot node.
+- **Dynamic sizing.** The panel is narrowed to 300px with tighter row padding. Its maximum height is computed from the live plugin count (about 96px per row), so a short list stays compact while a long list remains within the limit.
+- **Reversible and safe.** When the plugin stops or updates, it restores every inline style and event listener it changed. It does not rely on hard-coded product DOM selectors; instead, it locates the panel structurally from its own mounted slot node.
 
 ## Install
 
@@ -30,29 +30,29 @@ From a local checkout:
 dsh plugin --profile web add /path/to/cordis-panel-tools
 ```
 
-From GitHub (after you push this repository):
+From GitHub (after pushing this repository):
 
 ```sh
 dsh plugin --profile web add github:<your-username>/cordis-panel-tools
 ```
 
-After installing, restart `dsh --profile web` and refresh the page. The plugin only affects the Web profile.
+After installation, restart `dsh --profile web` and refresh the page. The plugin affects only the Web profile.
 
 ## Usage
 
-1. Open the Cordis panel (the badge above Settings in the sidebar foot; it also opens automatically when a run needs approval).
-2. Grab the **title bar** ("Cordis plugins") and drag it anywhere — it floats above the conversation instead of blocking it.
-3. Double-click the title bar, or press `↺`, to put it back.
+1. Open the Cordis panel (the badge above Settings in the sidebar footer; it also opens automatically when a run needs approval).
+2. Grab the **title bar** (`Cordis plugins`) and drag it anywhere. The panel floats above the conversation instead of blocking it.
+3. Double-click the title bar or click `↺` to restore the default position.
 
 ## How it works
 
-This is a standard dual-face `dsh` plugin:
+This is a standard two-part `dsh` plugin:
 
-- `lib/index.js` — host half: an empty `apply`, so the package can be a row in the profile composition and is scanned by `client-modules` for its browser half.
-- `lib/client.js` — browser half, shipped via `exports["./client"]` and the `dsh.client` declaration in `package.json`. It registers into the `sidebar.footer.action` slot, walks the DOM from its own node to find the Cordis entry and its floating panel, attaches pointer-based dragging to the panel header, and resizes the panel from the plugin-row count using a `MutationObserver`.
+- `lib/index.js` — the host-side module. It exposes an empty `apply` method so the package can participate in profile composition; `client-modules` then discovers its browser-side module.
+- `lib/client.js` — the browser-side module, exposed through `exports["./client"]` and the `dsh.client` declaration in `package.json`. It registers with the `sidebar.footer.action` slot, locates the Cordis entry and floating panel from its own DOM node, adds pointer-based dragging to the panel header, and resizes the panel from the plugin-row count with a `MutationObserver`.
 - `cordis.patch.yml` — the loader patch that installs the row (`dsh.bundle`).
 
-Everything it changes (styles, listeners, inline styles) is cleaned up on unload.
+All styles, listeners, and other changes are cleaned up when the plugin is unloaded.
 
 ## License
 
