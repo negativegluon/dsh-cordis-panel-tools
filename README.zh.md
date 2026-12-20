@@ -1,6 +1,6 @@
 # Cordis Panel Tools（Cordis 面板工具）
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0B7285?style=flat-square)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 ![DSH-Web](https://img.shields.io/badge/DSH-Web-5B4CF0?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-%5E20%20%7C%20%3E%3D22-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 
@@ -56,4 +56,4 @@ dsh plugin --profile web add github:<你的用户名>/cordis-panel-tools
 
 ## 许可证
 
-MIT — 详见 [LICENSE](LICENSE)。
+MITNC-1.0（`LicenseRef-MITNC-1.0`）— 详见 [LICENSE](LICENSE)。该协议不包含 Anthropic, PBC 及其关联方。
